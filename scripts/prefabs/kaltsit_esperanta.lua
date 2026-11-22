@@ -168,9 +168,7 @@ local masterPostInit = function(inst)
     return next(owner, pet)
   end)
   inst:AddComponent("ark_currency")
-  -- prototyper
-  -- inst:AddComponent("prototyper")
-  -- inst.components.prototyper.trees = TUNING.PROTOTYPER_TREES.KALTSIT_INTELLECT_0
+  -- 无外部设备时使用随身智识站。
   local ent = SpawnPrefab("kaltsit_esperanta_prototyper")
   ent.entity:SetParent(inst.entity)
   ent.Transform:SetPosition(0, 0, 0)
