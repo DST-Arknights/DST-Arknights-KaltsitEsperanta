@@ -1,5 +1,13 @@
 # 版本更新记录
 
+## v2.1.5 (2026-11-23)
+
+- 靠近科技站、商人和宠物巢穴时，保留原版界面与交互，同时保留凯尔希的自带科技和专属配方。
+- 修复专属制作可能误触发商店或加工设备的问题，并修正随身批量木工制作。
+---
+- Kept the native interfaces and interactions of research stations, traders, and pet dens while retaining Kal'tsit's innate tech and unique recipes.
+- Prevented personal crafting from triggering unrelated shop or processing actions and corrected portable bulk carpentry.
+
 ## v2.1.4 (2026-11-18)
 
 - 修复 Mon3tr 突袭时因战斗组件缺失可能出现的异常。
