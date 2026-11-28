@@ -1,4 +1,4 @@
-# 项目发布入口；公共流程和配置契约由 DST-Arknights-Nexus 统一实现。
+﻿# 项目发布入口；公共流程和配置契约由 DST-Arknights-Nexus 统一实现。
 #
 # 用法:
 #   pwsh ./tools/publish.ps1 -Bump patch
@@ -11,13 +11,6 @@ $projectConfig = @{
     GitFiles = @(
         'modinfo.lua',
         'CHANGELOG.md',
-        'docs/steam-description.md',
-        'docs/steam-description-steam.txt'
-    )
-    SteamDescriptionMarkdown = @(
-        'docs/steam-description.md'
-    )
-    SteamDescriptionOutput = @(
         'docs/steam-description-steam.txt'
     )
     WorkshopDeps = @{
