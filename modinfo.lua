@@ -8,29 +8,27 @@ name = T({
     en = "Kaltsit Esperanta",
     zh = "凯尔希 思衡托"
 })
-version = "2.1.5"
+version = "2.1.6"
 
 -- 版本更新说明（由发布脚本自动维护，请勿手动编辑）
 local UPDATE_EN = [[
+v2.1.6 (2026-11-29)
+- Fixed direct Special Treatment Gun shots damaging allies before healing them. Skill 2 now spares player-built engineering structures.
+- Summoned Mon3tr now spares allies when targeting, striking, charging, reflecting damage, or using Double Intimidation.
+---
 v2.1.5 (2026-11-23)
 - Kept the native interfaces and interactions of research stations, traders, and pet dens while retaining Kal'tsit's innate tech and unique recipes.
 - Prevented personal crafting from triggering unrelated shop or processing actions and corrected portable bulk carpentry.
----
-v2.1.4 (2026-11-18)
-- Fixed possible issues with Mon3tr's assault when combat components are missing.
-- Fixed trader interactions with Kal'tsit's portable tech and restored her ability to receive gifts at the physical tech station.
-- Fixed display or sync issues with Kal'tsit's skills, equipment, and multiplayer status.
 ]]
 
 local UPDATE_ZH = [[
+v2.1.6 (2026-11-29)
+- 修复特制治疗枪直击友军时先造成伤害的问题。二技能的拆除效果会避开玩家工程设施。
+- 召唤的 Mon3tr 在索敌、爪击、突袭、反伤和双重恐吓时会避开友军。
+---
 v2.1.5 (2026-11-23)
 - 靠近科技站、商人和宠物巢穴时，保留原版界面与交互，同时保留凯尔希的自带科技和专属配方。
 - 修复专属制作可能误触发商店或加工设备的问题，并修正随身批量木工制作。
----
-v2.1.4 (2026-11-18)
-- 修复 Mon3tr 突袭时因战斗组件缺失可能出现的异常。
-- 修复交易商人与 Kal'tsit 随身科技的交互，并恢复她在实体科技站领取礼物。
-- 修复 Kal'tsit 的技能、装备与联机状态显示或同步异常。
 ]]
 
 description = T({

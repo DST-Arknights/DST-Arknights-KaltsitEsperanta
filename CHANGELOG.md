@@ -1,5 +1,13 @@
 # 版本更新记录
 
+## v2.1.6 (2026-11-29)
+
+- 修复特制治疗枪直击友军时先造成伤害的问题。二技能的拆除效果会避开玩家工程设施。
+- 召唤的 Mon3tr 在索敌、爪击、突袭、反伤和双重恐吓时会避开友军。
+---
+- Fixed direct Special Treatment Gun shots damaging allies before healing them. Skill 2 now spares player-built engineering structures.
+- Summoned Mon3tr now spares allies when targeting, striking, charging, reflecting damage, or using Double Intimidation.
+
 ## v2.1.5 (2026-11-23)
 
 - 靠近科技站、商人和宠物巢穴时，保留原版界面与交互，同时保留凯尔希的自带科技和专属配方。
