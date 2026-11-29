@@ -486,8 +486,8 @@ msgstr "主人智识上限达到200时解锁"
 
 #. STRINGS.UI.KALTSIT_MON3TR_SKILL.LEVEL_DESC.1
 msgctxt "STRINGS.UI.KALTSIT_MON3TR_SKILL.LEVEL_DESC.1"
-msgid " -Kal'tsit and Mon3tr frighten targets within 10 units for 10 seconds\n -Only creatures that can panic are affected\n -Recharges in 30 seconds"
-msgstr " -凯尔希与Mon3tr同时恐吓，令10单位内的目标惊慌10秒\n -仅对能够恐慌的生物生效\n -充能30秒"
+msgid " -Kal'tsit and Mon3tr frighten targets within 10 units for 10 seconds\n -Only attackable enemies that can panic are affected\n -Recharges in 30 seconds"
+msgstr " -凯尔希与Mon3tr同时恐吓，令10单位内的目标惊慌10秒\n -仅对可攻击且能恐慌的非友方生物生效\n -充能30秒"
 
 #. STRINGS.UI.KALTSIT_MON3TR_SKILL.LEVEL_DESC.2
 msgctxt "STRINGS.UI.KALTSIT_MON3TR_SKILL.LEVEL_DESC.2"

@@ -1,10 +1,10 @@
 local SpDamageUtil = require("components/spdamageutil")
+local Targeting = require("kaltsit_esperanta_common").Targeting
 
 local STATE_NAME = "kaltsit_mon3tr_assault"
 local ANIM_SPEED = 2
 local LAND_TIME = 15.2 * FRAMES / ANIM_SPEED
-local DAMAGE_TAGS = { "_combat", "_health" }
-local DAMAGE_NOTAGS = { "INLIMBO", "DECOR", "FX", "NOCLICK", "ghost", "playerghost", "noauradamage", "companion" }
+local DAMAGE_NOTAGS = { "DECOR", "FX", "NOCLICK", "ghost", "noauradamage", "companion" }
 local LAND_FX = { "groundpoundring_fx", "pine_needles_chop", "boss_ripple_fx" }
 
 local function IsLivingPet(inst)
@@ -21,13 +21,9 @@ local function GetOwner(inst)
   return behavior ~= nil and behavior:GetOwner() or nil
 end
 
-local function IsEnemy(inst, target)
-  return target ~= nil and target:IsValid() and not target:IsInLimbo()
-    and target ~= inst and target ~= GetOwner(inst) and target.entity:IsVisible()
-    and not target:HasAnyTag(unpack(DAMAGE_NOTAGS))
-    and target.components.health ~= nil and not target.components.health:IsDead()
-    and target.components.combat ~= nil and target.components.minigame_participator == nil
-    and inst.components.combat:CanTarget(target) and not inst.components.combat:IsAlly(target)
+local function IsAssaultTarget(_, target)
+  return not target:HasAnyTag(unpack(DAMAGE_NOTAGS))
+    and target.components.health ~= nil and target.components.minigame_participator == nil
 end
 
 local function IsSafePoint(pos)
@@ -45,7 +41,8 @@ local function CanActivate(skill, data)
   end
   local target = data ~= nil and data.target or nil
   local range = skill:GetLevelParams().range
-  return IsEnemy(inst, target) and inst:GetDistanceSqToInst(target) <= range * range
+  return Targeting.CanHit(inst, target) and IsAssaultTarget(inst, target)
+    and inst:GetDistanceSqToInst(target) <= range * range
     and IsSafePoint(target:GetPosition())
 end
 
@@ -82,9 +79,15 @@ local function Land(inst)
   end
 
   local combat = inst.components.combat
-  for _, target in ipairs(TheSim:FindEntities(pos.x, 0, pos.z, cast.radius, DAMAGE_TAGS, DAMAGE_NOTAGS)) do
+  local targets = Targeting.FindHitTargets(inst, {
+    center = pos,
+    radius = cast.radius,
+    filter = IsAssaultTarget,
+  })
+  for _, target in ipairs(targets) do
     if not IsLivingPet(inst) then break end
-    if IsEnemy(inst, target) and target:GetDistanceSqToPoint(pos) <= cast.radius * cast.radius then
+    if Targeting.CanHit(inst, target) and IsAssaultTarget(inst, target)
+      and target:GetDistanceSqToPoint(pos) <= cast.radius * cast.radius then
       -- 按每个目标计算自身普通伤害，再翻倍，包含附加伤害；护甲仍由 GetAttacked 结算。
       local damage, spdamage = combat:CalcDamage(target, nil)
       spdamage = SpDamageUtil.ApplyMult(spdamage, cast.damage_mult)
@@ -94,9 +97,7 @@ local function Land(inst)
       local getattacked = targetcombat.GetAttacked_Internal or targetcombat.GetAttacked
       local hit = getattacked(targetcombat, inst, damage * cast.damage_mult, nil, nil, spdamage)
       -- 受击回调可能在目标仍存活时移除组件。
-      if hit and target:IsValid()
-        and target.components.health ~= nil and not target.components.health:IsDead()
-        and target.components.combat ~= nil then
+      if hit and Targeting.CanHit(inst, target) then
         target.components.combat:SetTarget(inst)
       end
     end

@@ -3,10 +3,11 @@ local assault = require("kaltsit_mon3tr_assault")
 local reinforce = require("kaltsit_mon3tr_reinforce")
 local castling = require("kaltsit_mon3tr_castling")
 local meltdown = require("kaltsit_mon3tr_meltdown")
+local Targeting = require("kaltsit_esperanta_common").Targeting
 local strings = STRINGS.UI.KALTSIT_MON3TR_SKILL
 local SKILL_ATLAS = "images/ui_kaltsit_experanta_mon3tr_skill.xml"
 local INTIMIDATE_STATE = "kaltsit_mon3tr_intimidate"
-local SCARE_CANT_TAGS = { "INLIMBO", "DECOR", "FX", "NOCLICK" }
+local SCARE_CANT_TAGS = { "DECOR", "FX", "NOCLICK" }
 
 local function CanIntimidate(inst)
   return inst ~= nil and inst:IsValid()
@@ -38,12 +39,17 @@ local function IntimidateFrom(inst, cast)
   -- 与原版 groundpounder 一致：proxy 的 Transform 缩放重复生效，需开平方。
   local scale = math.sqrt(cast.range / 6)
   wave.Transform:SetScale(scale, scale, scale)
-  for _, target in ipairs(TheSim:FindEntities(x, y, z, cast.range, nil, SCARE_CANT_TAGS)) do
+  local targets = Targeting.FindHitTargets(inst, {
+    radius = cast.range,
+    filter = function(_, target)
+      local hauntable = target.components.hauntable
+      return target ~= cast.owner and target ~= cast.pet and not cast.scared[target]
+        and hauntable ~= nil and hauntable.panicable and not target:HasAnyTag(unpack(SCARE_CANT_TAGS))
+    end,
+  })
+  for _, target in ipairs(targets) do
     local hauntable = target.components.hauntable
-    local health = target.components.health
-    if target ~= cast.owner and target ~= cast.pet and not cast.scared[target]
-      and target:IsValid() and hauntable ~= nil and hauntable.panicable
-      and (health == nil or not health:IsDead()) then
+    if hauntable ~= nil and hauntable.panicable and Targeting.CanHit(inst, target) then
       cast.scared[target] = true
       hauntable:Panic(cast.panic_duration)
       if target.components.sleeper ~= nil then

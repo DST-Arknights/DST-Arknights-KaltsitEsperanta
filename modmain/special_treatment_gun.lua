@@ -353,12 +353,12 @@ AddStategraphState("wilson_client", State {
   },
 })
 
--- 友方以及树木可被持枪者发射弹药. 但这里不允许子弹触发伤害
+-- 发射允许以友方和可破坏物为目标。弹丸命中时由 OnPreHit 确认直击伤害目标。
 AddComponentPostInit("combat", function(self)
   ArkHookFunction(self, "CanHitTarget", function(next, self, target, weapon)
-    -- Projectile:Hit 在 DoAttack 后仍会调用 OnHit；自射只结算治疗/技能效果，
-    -- 避免原版允许自伤而导致扣血、损耗护甲或触发受击打断。
-    if target == self.inst and weapon ~= nil and weapon:HasTag("special_treatment_projectile") then
+    -- Projectile:Hit 即使跳过 DoAttack 的伤害，也会继续调用 OnHit。
+    if weapon ~= nil and weapon:HasTag("special_treatment_projectile")
+        and weapon._kaltsit_damage_target ~= target then
       return false
     end
     if common.IsSpecialTreatmentGun(weapon) then

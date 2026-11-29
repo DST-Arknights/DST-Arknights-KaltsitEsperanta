@@ -1,5 +1,6 @@
 local ATTACK_STATE = "kaltsit_mon3tr_claw_attack"
 local AreaAttack = require("kaltsit_mon3tr_area_attack")
+local Targeting = require("kaltsit_esperanta_common").Targeting
 
 local function HasClaw(inst)
   if inst.prefab ~= "kaltsit_esperanta_mon3tr" then
@@ -36,7 +37,6 @@ AddStategraphState("wilson", State {
     combat:SetTarget(target)
     combat:StartAttack()
     inst.components.locomotor:Stop()
-    inst.sg.statemem.attacktarget = target
     inst.sg.statemem.retarget = target
     if target ~= nil and target:IsValid() then
       combat:BattleCry()
@@ -68,11 +68,17 @@ AddStategraphState("wilson", State {
       end
       -- 工作模式的 ATTACK 成功回调也在这里执行，不能改为直接 DoAttack。
       inst.sg.statemem.recoilstate = "attack_recoil"
-      local combat, target = inst.components.combat, inst.sg.statemem.attacktarget
-      local weapon = combat:GetWeapon()
-      local canhit = target ~= nil and target.components.combat ~= nil and combat:CanHitTarget(target, weapon)
-      if inst:PerformBufferedAction() and canhit then
-        AreaAttack.Attack(inst, target, weapon)
+      local combat = inst.components.combat
+      local action = inst:GetBufferedAction()
+      local target = action ~= nil and (action.target or combat.target) or nil
+      if target == nil or Targeting.CanHit(inst, target) then
+        local weapon = combat:GetWeapon()
+        local canhit = target ~= nil and combat:CanHitTarget(target, weapon)
+        if inst:PerformBufferedAction() and canhit then
+          AreaAttack.Attack(inst, target, weapon)
+        end
+      else
+        inst:ClearBufferedAction()
       end
       inst.sg:RemoveStateTag("abouttoattack")
       inst.SoundEmitter:PlaySound("dontstarve/wilson/attack_weapon", nil, nil, true)

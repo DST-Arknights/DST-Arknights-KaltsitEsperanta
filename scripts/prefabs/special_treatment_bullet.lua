@@ -1,4 +1,10 @@
 local common = require("kaltsit_esperanta_common")
+local Targeting = common.Targeting
+
+local function CanDamageTarget(attacker, target)
+  return Targeting.CanHit(attacker, target)
+    and not common.CanHitSpecialTreatmentHealTarget(attacker, target)
+end
 
 RegisterInventoryItemAtlas("images/inventoryimages/special_treatment_bullet.xml", "norm_heal_bullet.tex")
 RegisterInventoryItemAtlas("images/inventoryimages/special_treatment_bullet.xml", "potent_heal_bullet.tex")
@@ -115,14 +121,10 @@ local ammo_defs = {
     end,
     OnHarmEnemy = function(attacker, target)
       local function DoDmgTick(remaining)
-        if not target:IsValid() then return end
-        if target.components.health
-            and not target.components.health:IsDead()
-            and target.components.combat then
-          target.components.combat:GetAttacked(attacker, 0, nil, nil, {
-            true_damage = 15,
-          })
-        end
+        if not CanDamageTarget(attacker, target) or target.components.health == nil then return end
+        target.components.combat:GetAttacked(attacker, 0, nil, nil, {
+          true_damage = 15,
+        })
         if remaining > 1 then
           target:DoTaskInTime(1, function() DoDmgTick(remaining - 1) end)
         end
@@ -228,33 +230,34 @@ local function GetSkill2TrueDamage(attacker, target)
   return true_damage
 end
 
-local function DestroyOnPreHit(inst, attacker, target)
+local function SetDestroyDamage(inst, attacker, target)
   local true_damage = GetSkill2TrueDamage(attacker, target)
   inst.components.weapon.true_damage = true_damage
 end
 
-local SKILL2_AOE_MUST_TAGS = { "_combat", "_health" }
-local SKILL2_AOE_CANT_TAGS = { "INLIMBO", "notarget", "noattack", "flight", "invisible", "playerghost" }
-
-local function DoSkill2AreaDamage(inst, attacker, target, x, y, z, range)
+local function DoSkill2AreaDamage(inst, attacker, target, center, range)
   local combat = attacker and attacker.components.combat
   if combat == nil then return end
 
   local primary_damage = inst.components.weapon.true_damage
   local stimuli = inst.components.projectile.stimuli
-  local ents = TheSim:FindEntities(x, y, z, range, SKILL2_AOE_MUST_TAGS, SKILL2_AOE_CANT_TAGS)
-  for _, ent in ipairs(ents) do
-    -- 主目标已由 projectile:Hit 结算；范围与物品破坏共用命中点和半径。
-    if ent ~= target and ent ~= attacker and ent:IsValid()
-        and combat:CanTarget(ent) and ent.components.combat:CanBeAttacked(attacker)
-        and not common.CanHitSpecialTreatmentHealTarget(attacker, ent)
-        and not combat:IsAlly(ent) then
+  local targets = Targeting.FindHitTargets(attacker, {
+    center = center,
+    radius = range,
+    -- 主目标已由 projectile:Hit 结算。
+    filter = function(source, ent)
+      return ent ~= target and ent.components.health ~= nil
+        and not common.CanHitSpecialTreatmentHealTarget(source, ent)
+    end,
+  })
+  for _, ent in ipairs(targets) do
+    if CanDamageTarget(attacker, ent) and ent.components.health ~= nil then
       attacker:PushEvent("onareaattackother", { target = ent, weapon = inst, stimuli = stimuli })
       -- 百分比伤害逐个取目标最大生命，沿用直击的伤害计算管线。
-      DestroyOnPreHit(inst, attacker, ent)
+      SetDestroyDamage(inst, attacker, ent)
       local damage, spdamage = combat:CalcDamage(ent, inst)
       ent.components.combat:GetAttacked(attacker, damage, inst, stimuli, spdamage)
-      if ent:IsValid() and not ent.components.health:IsDead() then
+      if CanDamageTarget(attacker, ent) then
         ApplySkill2Pause(ent)
       end
     end
@@ -265,7 +268,7 @@ end
 local destroy_projectile_def = {
   name = "special_treatment_destroy_proj",
   fly_anim = "norm_fly_loop",
-  OnPreHit = DestroyOnPreHit,
+  OnPreHit = SetDestroyDamage,
 }
 
 -- ============================================================
@@ -281,8 +284,10 @@ local function MakeAmmoOnHit(def)
     if common.CanHitSpecialTreatmentHealTarget(attacker, target) then
       if def.OnHealAlly then def.OnHealAlly(attacker, target) end
       SpawnHitAllyFx(target)
-    else
-      if def.OnHarmEnemy then def.OnHarmEnemy(attacker, target) end
+    elseif target == inst._kaltsit_damage_target then
+      if def.OnHarmEnemy and CanDamageTarget(attacker, target) then
+        def.OnHarmEnemy(attacker, target)
+      end
       SpawnHitEnemyFx(target)
     end
     if target.components.combat then
@@ -320,11 +325,13 @@ local function MakeDestroyProjectileOnHit(def)
     local levelParams = skill and skill:GetLevelParams() or {}
     local destroy_range = levelParams.aoeRange or 3
     local health = levelParams.health or 80
-    DoSkill2AreaDamage(inst, attacker, target, x, y, z, destroy_range)
+    local center = Vector3(x, y, z)
+    DoSkill2AreaDamage(inst, attacker, target, center, destroy_range)
     local ents = TheSim:FindEntities(x, y, z, destroy_range, nil,
       { "insect", "INLIMBO" }, common.destroyableTags)
     for _, ent in ipairs(ents) do
-      if ent.components.workable and ent.components.workable:CanBeWorked() then
+      if common.IsSpecialTreatmentDestroyableTarget(ent)
+          and ent.components.workable and ent.components.workable:CanBeWorked() then
         SpawnPrefab("collapse_small").Transform:SetPosition(ent.Transform:GetWorldPosition())
         -- 工作回调可能恢复工作量或延迟移除实体，限制尝试次数避免卡住服务端。
         for _ = 1, 2 do
@@ -335,7 +342,7 @@ local function MakeDestroyProjectileOnHit(def)
         end
       end
     end
-    local friends = common.FindFriendlyEntities(attacker, Vector3(x, y, z), destroy_range, function(ent)
+    local friends = common.FindFriendlyEntities(attacker, center, destroy_range, function(ent)
       return not ent:HasTag("ghost")
     end)
     local healed = false
@@ -354,8 +361,7 @@ local function MakeDestroyProjectileOnHit(def)
     if target.components.combat then
       target.components.combat:RemoveShouldAvoidAggro(attacker)
     end
-    if target.components.combat ~= nil
-        and not common.CanHitSpecialTreatmentHealTarget(attacker, target) then
+    if target == inst._kaltsit_damage_target and CanDamageTarget(attacker, target) then
       ApplySkill2Pause(target)
     end
     inst:Remove()
@@ -398,9 +404,12 @@ local function projectile_fn(def, make_on_hit_fn)
   inst.components.projectile:SetSpeed(50)
   inst.components.projectile:SetHoming(true)
   inst.components.projectile:SetHitDist(2)
-  if def.OnPreHit then
-    inst.components.projectile:SetOnPreHitFn(def.OnPreHit)
-  end
+  inst.components.projectile:SetOnPreHitFn(function(projectile, attacker, target)
+    projectile._kaltsit_damage_target = CanDamageTarget(attacker, target) and target or nil
+    if projectile._kaltsit_damage_target ~= nil and def.OnPreHit ~= nil then
+      def.OnPreHit(projectile, attacker, target)
+    end
+  end)
   inst.components.projectile:SetOnHitFn(make_on_hit_fn(def))
   inst.components.projectile:SetOnMissFn(OnMiss)
   inst.components.projectile:SetLaunchOffset(Vector3(3, 1, 0))

@@ -21,6 +21,9 @@ table.insert(Assets, Asset("SOUNDPACKAGE", "sound/kaltsit_esperanta_voice_jp.fev
 table.insert(Assets, Asset("SOUND", "sound/kaltsit_esperanta_voice_jp.fsb"))
 
 assert(ARK_ITEM_PACKAGE_LOADED, "请安装前置模组: 源枢\n please install the required mod: Arknights: Nexus\n[https://steamcommunity.com/sharedfiles/filedetails/?id=3677284770]")
+if ArkTargeting == nil then
+  print("[Kaltsit Esperanta] 请更新源枢以启用敌对效果。 / Update Arknights: Nexus to enable hostile effects.")
+end
 
 ArkLogger:DeclareLogger("INFO", "K2CEsperanta")
 

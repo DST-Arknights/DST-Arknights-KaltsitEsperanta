@@ -2,6 +2,7 @@ require "behaviours/doaction"
 require "behaviours/follow"
 require "behaviours/wander"
 
+local Targeting = require("kaltsit_esperanta_common").Targeting
 local COMBAT_TAGS = { "_combat", "_health" }
 local COMBAT_NOTAGS = { "INLIMBO", "noauradamage", "companion" }
 local DEFENSIVE_TAGS = { "monster", "prey" }
@@ -219,14 +220,15 @@ function Mon3trBrain:SetTarget(target)
   end
 end
 
-function Mon3trBrain:CanTarget(target)
-  return target ~= nil and target:IsValid() and not target:IsInLimbo()
-    and target ~= self.inst and target ~= GetLeader(self.inst)
-    and target.entity:IsVisible() and not target:HasAnyTag("ghost", "noauradamage")
+local function PassesCombatFilter(self, target)
+  return not target:HasAnyTag("ghost", "noauradamage")
     and target.components.minigame_participator == nil
-    and self.inst.components.combat:CanTarget(target)
-    and not self.inst.components.combat:IsAlly(target)
     and (target ~= self.ignored_target or GetTime() >= self.ignore_until)
+end
+
+function Mon3trBrain:CanTarget(target)
+  return Targeting.CanHit(self.inst, target) and self.inst.components.combat:CanTarget(target)
+    and PassesCombatFilter(self, target)
 end
 
 function Mon3trBrain:CanFight()
@@ -259,15 +261,19 @@ function Mon3trBrain:CanFight()
     -- 工作中的威胁不限 monster/prey；仍须正在攻击主人/自己，或是主人的战斗目标。
     local tags = aggressive and AGGRESSIVE_TAGS or (not working and DEFENSIVE_TAGS or nil)
     local x, y, z = inst.Transform:GetWorldPosition()
-    for _, target in ipairs(TheSim:FindEntities(x, y, z, radius, COMBAT_TAGS, COMBAT_NOTAGS, tags)) do
-      if self:CanTarget(target) and target:IsNear(anchor, TUNING.ABIGAIL_COMBAT_TARGET_DISTANCE)
-        and (aggressive or target.components.combat.target == anchor
-          or target.components.combat.target == inst
-          or (anchor.components.combat ~= nil and anchor.components.combat.target == target)) then
-        self:SetTarget(target)
-        break
-      end
-    end
+    local target = Targeting.FindAutoTarget(inst, {
+      candidates = TheSim:FindEntities(x, y, z, radius, COMBAT_TAGS, COMBAT_NOTAGS, tags),
+      filter = function(_, candidate)
+        return PassesCombatFilter(self, candidate)
+      end,
+      threat = function(actor, candidate)
+        return candidate:IsNear(anchor, TUNING.ABIGAIL_COMBAT_TARGET_DISTANCE)
+          and (aggressive or candidate.components.combat.target == anchor
+            or candidate.components.combat.target == actor
+            or (anchor.components.combat ~= nil and anchor.components.combat.target == candidate))
+      end,
+    })
+    if target ~= nil then self:SetTarget(target) end
   end
   local target = combat.target
   if target == nil then return false end

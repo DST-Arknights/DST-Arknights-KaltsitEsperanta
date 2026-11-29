@@ -1,3 +1,9 @@
+local Targeting = rawget(_G, "ArkTargeting") or {
+  CanHit = function() return false end,
+  FindHitTargets = function() return {} end,
+  FindAutoTarget = function() return nil end,
+}
+
 local function CanHitSpecialTreatmentHealTarget(inst, target)
   if not inst or not target then
     return false
@@ -66,10 +72,9 @@ end
 
 local destroyableTags = { "CHOP_workable", "MINE_workable", "HAMMER_workable", "DIG_workable" }
 local function IsSpecialTreatmentDestroyableTarget(inst)
-  if inst == nil then
-    return false
-  end
-  return inst:HasAnyTag(unpack(destroyableTags))
+  return inst ~= nil and inst:IsValid()
+    and not inst:HasAnyTag("engineering", "eyeturret")
+    and inst:HasAnyTag(unpack(destroyableTags))
 end
 
 local function IsSpecialTreatmentDestroySkillActive(inst)
@@ -160,6 +165,7 @@ local function PlaySkillSfx(inst, event, volume)
 end
 
 return {
+  Targeting = Targeting,
   HealTarget = HealTarget,
   CanHitSpecialTreatmentHealTarget = CanHitSpecialTreatmentHealTarget,
   CanHitSpecialTreatmentDestroyTarget = CanHitSpecialTreatmentDestroyTarget,
@@ -172,6 +178,7 @@ return {
   GetSpecialTreatmentGunLoadedAmmo = GetSpecialTreatmentGunLoadedAmmo,
   HasEquippedLoadedSpecialTreatmentGun = HasEquippedLoadedSpecialTreatmentGun,
   IsSpecialTreatmentDestroySkillActive = IsSpecialTreatmentDestroySkillActive,
+  IsSpecialTreatmentDestroyableTarget = IsSpecialTreatmentDestroyableTarget,
   destroyableTags = destroyableTags,
   FindFriendlyEntities = FindFriendlyEntities,
   ActiveDoctorsMonumentsBuff = ActiveDoctorsMonumentsBuff,

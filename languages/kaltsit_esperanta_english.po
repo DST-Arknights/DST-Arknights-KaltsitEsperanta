@@ -486,8 +486,8 @@ msgstr "Unlocks when the master's maximum Intellect reaches 200"
 
 #. STRINGS.UI.KALTSIT_MON3TR_SKILL.LEVEL_DESC.1
 msgctxt "STRINGS.UI.KALTSIT_MON3TR_SKILL.LEVEL_DESC.1"
-msgid " -Kal'tsit and Mon3tr frighten targets within 10 units for 10 seconds\n -Only creatures that can panic are affected\n -Recharges in 30 seconds"
-msgstr " -Kal'tsit and Mon3tr frighten targets within 10 units for 10 seconds\n -Only creatures that can panic are affected\n -Recharges in 30 seconds"
+msgid " -Kal'tsit and Mon3tr frighten targets within 10 units for 10 seconds\n -Only attackable enemies that can panic are affected\n -Recharges in 30 seconds"
+msgstr " -Kal'tsit and Mon3tr frighten targets within 10 units for 10 seconds\n -Only attackable enemies that can panic are affected\n -Recharges in 30 seconds"
 
 #. STRINGS.UI.KALTSIT_MON3TR_SKILL.LEVEL_DESC.2
 msgctxt "STRINGS.UI.KALTSIT_MON3TR_SKILL.LEVEL_DESC.2"

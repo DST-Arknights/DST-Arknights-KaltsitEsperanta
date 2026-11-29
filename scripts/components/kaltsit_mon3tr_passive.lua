@@ -1,4 +1,5 @@
 local temporary_control = require("kaltsit_temporary_control")
+local Targeting = require("kaltsit_esperanta_common").Targeting
 local ARMOR_RANGE = 12
 local ARMOR_ABSORPTION = 0.5
 local INVULNERABILITY_DURATION = 0.5
@@ -215,16 +216,8 @@ function KaltsitMon3trPassive:SetInvulnerability(duration)
   self:RefreshInvulnerabilityBuff()
 end
 
-function KaltsitMon3trPassive:IsEnemy(target)
-  if target == nil or target == self.owner or target == self.inst or not IsAlive(target)
-    or target.components.combat == nil or target:HasAnyTag("INLIMBO", "notarget", "invisible", "companion") then
-    return false
-  end
-  local leader = target.components.follower ~= nil and target.components.follower:GetLeader() or nil
-  if leader == self.owner or leader == self.inst then return false end
-  if not TheNet:GetPVPEnabled() and (target:HasTag("player") or (leader ~= nil and leader:HasTag("player"))) then
-    return false
-  end
+function KaltsitMon3trPassive:IsThreat(target)
+  if target == self.inst or not IsAlive(target) or target:HasTag("companion") then return false end
   local owncombat = self.owner ~= nil and self.owner.components.combat or nil
   return target:HasTag("hostile") or target:HasTag("monster")
     or target.components.combat.target == self.inst or target.components.combat.target == self.owner
@@ -233,13 +226,12 @@ end
 
 function KaltsitMon3trPassive:ReflectInvulnerableHit(attacker)
   if self._reflecting or self.owner == nil or not self.owner:HasDebuff("kaltsit_neuro_gel_buff")
-    or not self:IsEnemy(attacker) then return end
+    or not Targeting.CanHit(self.inst, attacker) or not self:IsThreat(attacker) then return end
   self._reflecting = true
   for _ = 1, 2 do
-    if IsAlive(attacker) then
-      local damage, spdamage = self.inst.components.combat:ConvertToTrueDamage(20)
-      attacker.components.combat:GetAttacked(self.inst, damage, nil, nil, spdamage)
-    end
+    if not Targeting.CanHit(self.inst, attacker) or not IsAlive(attacker) then break end
+    local damage, spdamage = self.inst.components.combat:ConvertToTrueDamage(20)
+    attacker.components.combat:GetAttacked(self.inst, damage, nil, nil, spdamage)
   end
   self._reflecting = nil
 end
@@ -320,13 +312,17 @@ function KaltsitMon3trPassive:OnKnockedDown()
   if self._knockeddown or not self:IsEnabled() then return end
   self._knockeddown = true
   local owner = self.owner
-  local x, y, z = self.inst.Transform:GetWorldPosition()
-  local targets = TheSim:FindEntities(x, y, z, COLLAPSE_RADIUS, { "_combat", "_health" },
-    { "INLIMBO", "playerghost", "corpse", "FX", "NOCLICK" })
+  local targets = Targeting.FindHitTargets(owner, {
+    center = self.inst:GetPosition(),
+    radius = COLLAPSE_RADIUS,
+    filter = function(_, target)
+      return not target:HasAnyTag("FX", "NOCLICK") and self:IsThreat(target)
+    end,
+  })
   for _, target in ipairs(targets) do
-    if self:IsEnemy(target) then
+    if Targeting.CanHit(owner, target) and IsAlive(target) then
       target.components.combat:GetAttacked(owner, 0, nil, nil, { true_damage = COLLAPSE_DAMAGE })
-      if IsAlive(target) then
+      if Targeting.CanHit(owner, target) and IsAlive(target) then
         temporary_control.ApplyStun(target, COLLAPSE_STUN_DURATION, COLLAPSE_STUN_KEY)
       end
     end
