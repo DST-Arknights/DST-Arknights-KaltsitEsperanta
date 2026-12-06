@@ -67,6 +67,20 @@ local function FindExternalPrototyper(builder)
     end
 end
 
+local STATION_ONLY_TECH = {
+    CARTOGRAPHY = true,
+    ANCIENT = true,
+    CELESTIAL = true,
+}
+
+local function ShouldMergePersonalTech(station, native, tech)
+    local def = PROTOTYPER_DEFS ~= nil and PROTOTYPER_DEFS[station.prefab] or nil
+    if def ~= nil and def.is_crafting_station and STATION_ONLY_TECH[tech] then
+        return (native[tech] or 0) > 0
+    end
+    return true
+end
+
 local function UsesIntellectTech(builder, recipe)
     local intellect = builder.inst.prototyper_ent
     local station = builder.current_prototyper
@@ -92,7 +106,8 @@ local function UsesIntellectTech(builder, recipe)
             return false
         end
         -- 保留原版和其他模组的永久、临时科技加成，包括刚在制作中消耗的加成。
-        local bonus = available - math.max(personal[tech] or 0, native[tech] or 0)
+        local personal_level = ShouldMergePersonalTech(station, native, tech) and (personal[tech] or 0) or 0
+        local bonus = available - math.max(personal_level, native[tech] or 0)
         if required > (native[tech] or 0) + bonus then
             needs_intellect = true
         end
@@ -111,10 +126,13 @@ AddClassPostConstruct("components/builder_replica", function(self)
             and station == builder.current_prototyper and intellect ~= nil and intellect:IsValid()
             and intellect.components.prototyper ~= nil and station ~= intellect then
             -- 原版已复制实体科技，此处合并后再由原版计算临时加成、比较变化并同步。
+            local native = station.components.prototyper ~= nil and station.components.prototyper.trees or nil
             local personal = intellect.components.prototyper.trees
             local trees = builder.accessible_tech_trees
             for _, tech in ipairs(TechTree.AVAILABLE_TECH) do
-                trees[tech] = math.max(trees[tech] or 0, personal[tech] or 0)
+                if native == nil or ShouldMergePersonalTech(station, native, tech) then
+                    trees[tech] = math.max(trees[tech] or 0, personal[tech] or 0)
+                end
             end
         end
         return next(self, station)
