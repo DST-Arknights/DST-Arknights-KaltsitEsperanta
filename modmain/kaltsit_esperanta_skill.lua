@@ -16,14 +16,12 @@ local SKILL_VOICE_KEYS = {
   },
 }
 
-local SKILL_VOICE_CHANNEL = "kaltsit_esperanta_skill_voice"
-
 local function SaySkillVoice(inst, skill_id)
   local key = SKILL_VOICE_KEYS[skill_id]
   if type(key) == "table" then
     key = key[math.random(1, #key)]
   end
-  SayAndVoice(inst, key, { voice_channel = SKILL_VOICE_CHANNEL })
+  SayAndVoice(inst, key)
 end
 
 -- 三技能范围选择器（预声明，targetSelector 引用）

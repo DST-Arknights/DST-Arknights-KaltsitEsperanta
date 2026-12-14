@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <project>
   <name>kaltsit_esperanta_voice_jp</name>
   <guid>{f20ab8aa-c972-4aae-b6b9-1b3cd287f0f5}</guid>
@@ -16,7 +15,7 @@
   <currentlanguage>default</currentlanguage>
   <primarylanguage>default</primarylanguage>
   <language>default</language>
-  <templatefilename></templatefilename>
+  <templatefilename />
   <templatefileopen>1</templatefileopen>
   <eventcategory>
     <name>music</name>
@@ -25,8 +24,158 @@
     <pitch>0</pitch>
     <maxplaybacks>0</maxplaybacks>
     <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
-    <notes></notes>
+    <notes />
     <open>0</open>
+  </eventcategory>
+  <eventcategory>
+    <name>set_ambience</name>
+    <guid>{fb3e55d6-10df-4d5a-8336-0d2f2e7d2e6c}</guid>
+    <volume_db>0</volume_db>
+    <pitch>0</pitch>
+    <maxplaybacks>0</maxplaybacks>
+    <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+    <notes />
+    <open>1</open>
+    <eventcategory>
+      <name>ambience</name>
+      <guid>{d08cb7c3-8bdb-4347-8f1f-7b8d8f742b84}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
+    <eventcategory>
+      <name>cloud</name>
+      <guid>{28e0836b-9c51-4810-a8ff-fa92b69fc970}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
+  </eventcategory>
+  <eventcategory>
+    <name>set_music</name>
+    <guid>{9621b637-d68d-4af0-ae4d-1121d0a6f6ab}</guid>
+    <volume_db>0</volume_db>
+    <pitch>0</pitch>
+    <maxplaybacks>0</maxplaybacks>
+    <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+    <notes />
+    <open>1</open>
+    <eventcategory>
+      <name>soundtrack</name>
+      <guid>{1d6b4ba6-907e-4f21-b09e-abb27ca88b7b}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
+  </eventcategory>
+  <eventcategory>
+    <name>set_sfx</name>
+    <guid>{1e3f461c-829d-461d-9a8a-6c8d406cdd8b}</guid>
+    <volume_db>0</volume_db>
+    <pitch>0</pitch>
+    <maxplaybacks>0</maxplaybacks>
+    <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+    <notes />
+    <open>1</open>
+    <eventcategory>
+      <name>creature</name>
+      <guid>{4ee950ae-100c-4557-af27-d4af45e06df4}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
+    <eventcategory>
+      <name>everything_else_muted</name>
+      <guid>{1c9657a4-a9e8-49d9-8220-260014286b26}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
+    <eventcategory>
+      <name>HUD</name>
+      <guid>{cbb573cf-1d35-452f-a202-32a4672dfaf8}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
+    <eventcategory>
+      <name>movement</name>
+      <guid>{b8681a0e-0ae4-4426-928d-917260a3e4b4}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
+    <eventcategory>
+      <name>player</name>
+      <guid>{902e9e1f-127b-48b2-8b2f-4560fc979217}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
+    <eventcategory>
+      <name>sfx</name>
+      <guid>{89a7fe6a-3a2c-42a6-b111-f8c2d129e422}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
+    <eventcategory>
+      <name>shadow</name>
+      <guid>{46fd7f80-1145-4571-b112-a7fcec9a7fba}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
+    <eventcategory>
+      <name>twister_attack</name>
+      <guid>{643414e4-7cf0-42cb-87a6-b47922a54999}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
+    <eventcategory>
+      <name>voice</name>
+      <guid>{8c81422a-4bd5-43b3-bddb-f6f44d8f753a}</guid>
+      <volume_db>0</volume_db>
+      <pitch>0</pitch>
+      <maxplaybacks>0</maxplaybacks>
+      <maxplaybacks_behavior>Steal_oldest</maxplaybacks_behavior>
+      <notes />
+      <open>1</open>
+    </eventcategory>
   </eventcategory>
   <sounddeffolder>
     <name>master</name>
@@ -66,7 +215,7 @@
         <trigger_delay_min>0</trigger_delay_min>
         <trigger_delay_max>0</trigger_delay_max>
         <spawncount>0</spawncount>
-        <notes></notes>
+        <notes />
         <entrylistmode>1</entrylistmode>
         <waveform>
           <filename>talk_18.mp3</filename>
@@ -135,7 +284,7 @@
         <trigger_delay_min>0</trigger_delay_min>
         <trigger_delay_max>0</trigger_delay_max>
         <spawncount>0</spawncount>
-        <notes></notes>
+        <notes />
         <entrylistmode>1</entrylistmode>
         <waveform>
           <filename>skill_1.mp3</filename>
@@ -174,7 +323,7 @@
         <trigger_delay_min>0</trigger_delay_min>
         <trigger_delay_max>0</trigger_delay_max>
         <spawncount>0</spawncount>
-        <notes></notes>
+        <notes />
         <entrylistmode>1</entrylistmode>
         <waveform>
           <filename>skill_2.mp3</filename>
@@ -213,7 +362,7 @@
         <trigger_delay_min>0</trigger_delay_min>
         <trigger_delay_max>0</trigger_delay_max>
         <spawncount>0</spawncount>
-        <notes></notes>
+        <notes />
         <entrylistmode>1</entrylistmode>
         <waveform>
           <filename>skill_3a.mp3</filename>
@@ -252,7 +401,7 @@
         <trigger_delay_min>0</trigger_delay_min>
         <trigger_delay_max>0</trigger_delay_max>
         <spawncount>0</spawncount>
-        <notes></notes>
+        <notes />
         <entrylistmode>1</entrylistmode>
         <waveform>
           <filename>skill_3b.mp3</filename>
@@ -280,7 +429,7 @@
     <_NGP_banktype>DecompressedSample</_NGP_banktype>
     <_ANDROID_banktype>DecompressedSample</_ANDROID_banktype>
     <_IOS_banktype>DecompressedSample</_IOS_banktype>
-    <notes></notes>
+    <notes />
     <_PC_format>PCM</_PC_format>
     <_PC_quality>50</_PC_quality>
     <_PC_forcesoftware>1</_PC_forcesoftware>
@@ -340,7 +489,7 @@
     <_NGP_banktype>DecompressedSample</_NGP_banktype>
     <_ANDROID_banktype>DecompressedSample</_ANDROID_banktype>
     <_IOS_banktype>DecompressedSample</_IOS_banktype>
-    <notes></notes>
+    <notes />
     <_PC_format>MP3</_PC_format>
     <_PC_quality>50</_PC_quality>
     <_PC_forcesoftware>1</_PC_forcesoftware>
@@ -425,7 +574,7 @@
       <_IOS_resamplemode>0</_IOS_resamplemode>
       <_IOS_optimisedratereduction>100</_IOS_optimisedratereduction>
       <_IOS_fixedsamplerate>48000</_IOS_fixedsamplerate>
-      <notes></notes>
+      <notes />
     </waveform>
     <waveform>
       <filename>talk_22.mp3</filename>
@@ -470,7 +619,7 @@
       <_IOS_resamplemode>0</_IOS_resamplemode>
       <_IOS_optimisedratereduction>100</_IOS_optimisedratereduction>
       <_IOS_fixedsamplerate>48000</_IOS_fixedsamplerate>
-      <notes></notes>
+      <notes />
     </waveform>
     <waveform>
       <filename>talk_30.mp3</filename>
@@ -515,7 +664,7 @@
       <_IOS_resamplemode>0</_IOS_resamplemode>
       <_IOS_optimisedratereduction>100</_IOS_optimisedratereduction>
       <_IOS_fixedsamplerate>48000</_IOS_fixedsamplerate>
-      <notes></notes>
+      <notes />
     </waveform>
     <waveform>
       <filename>talk_33_trim.mp3</filename>
@@ -560,7 +709,7 @@
       <_IOS_resamplemode>0</_IOS_resamplemode>
       <_IOS_optimisedratereduction>100</_IOS_optimisedratereduction>
       <_IOS_fixedsamplerate>48000</_IOS_fixedsamplerate>
-      <notes></notes>
+      <notes />
     </waveform>
     <waveform>
       <filename>talk_21.mp3</filename>
@@ -605,7 +754,7 @@
       <_IOS_resamplemode>0</_IOS_resamplemode>
       <_IOS_optimisedratereduction>100</_IOS_optimisedratereduction>
       <_IOS_fixedsamplerate>48000</_IOS_fixedsamplerate>
-      <notes></notes>
+      <notes />
     </waveform>
     <waveform>
       <filename>skill_1.mp3</filename>
@@ -650,7 +799,7 @@
       <_IOS_resamplemode>0</_IOS_resamplemode>
       <_IOS_optimisedratereduction>100</_IOS_optimisedratereduction>
       <_IOS_fixedsamplerate>48000</_IOS_fixedsamplerate>
-      <notes></notes>
+      <notes />
     </waveform>
     <waveform>
       <filename>skill_2.mp3</filename>
@@ -695,7 +844,7 @@
       <_IOS_resamplemode>0</_IOS_resamplemode>
       <_IOS_optimisedratereduction>100</_IOS_optimisedratereduction>
       <_IOS_fixedsamplerate>48000</_IOS_fixedsamplerate>
-      <notes></notes>
+      <notes />
     </waveform>
     <waveform>
       <filename>skill_3a.mp3</filename>
@@ -740,7 +889,7 @@
       <_IOS_resamplemode>0</_IOS_resamplemode>
       <_IOS_optimisedratereduction>100</_IOS_optimisedratereduction>
       <_IOS_fixedsamplerate>48000</_IOS_fixedsamplerate>
-      <notes></notes>
+      <notes />
     </waveform>
     <waveform>
       <filename>skill_3b.mp3</filename>
@@ -785,75 +934,75 @@
       <_IOS_resamplemode>0</_IOS_resamplemode>
       <_IOS_optimisedratereduction>100</_IOS_optimisedratereduction>
       <_IOS_fixedsamplerate>48000</_IOS_fixedsamplerate>
-      <notes></notes>
+      <notes />
     </waveform>
   </soundbank>
-  <notes></notes>
+  <notes />
   <currentplatform>PC</currentplatform>
-  <_PC_encryptionkey></_PC_encryptionkey>
-  <_PC_builddirectory></_PC_builddirectory>
-  <_PC_audiosourcedirectory></_PC_audiosourcedirectory>
-  <_PC_prebuildcommands></_PC_prebuildcommands>
-  <_PC_postbuildcommands></_PC_postbuildcommands>
+  <_PC_encryptionkey />
+  <_PC_builddirectory />
+  <_PC_audiosourcedirectory />
+  <_PC_prebuildcommands />
+  <_PC_postbuildcommands />
   <_PC_buildinteractivemusic>Yes</_PC_buildinteractivemusic>
-  <_XBOX360_encryptionkey></_XBOX360_encryptionkey>
-  <_XBOX360_builddirectory></_XBOX360_builddirectory>
-  <_XBOX360_audiosourcedirectory></_XBOX360_audiosourcedirectory>
-  <_XBOX360_prebuildcommands></_XBOX360_prebuildcommands>
-  <_XBOX360_postbuildcommands></_XBOX360_postbuildcommands>
+  <_XBOX360_encryptionkey />
+  <_XBOX360_builddirectory />
+  <_XBOX360_audiosourcedirectory />
+  <_XBOX360_prebuildcommands />
+  <_XBOX360_postbuildcommands />
   <_XBOX360_buildinteractivemusic>Yes</_XBOX360_buildinteractivemusic>
-  <_PSP_encryptionkey></_PSP_encryptionkey>
-  <_PSP_builddirectory></_PSP_builddirectory>
-  <_PSP_audiosourcedirectory></_PSP_audiosourcedirectory>
-  <_PSP_prebuildcommands></_PSP_prebuildcommands>
-  <_PSP_postbuildcommands></_PSP_postbuildcommands>
+  <_PSP_encryptionkey />
+  <_PSP_builddirectory />
+  <_PSP_audiosourcedirectory />
+  <_PSP_prebuildcommands />
+  <_PSP_postbuildcommands />
   <_PSP_buildinteractivemusic>Yes</_PSP_buildinteractivemusic>
-  <_PS3_encryptionkey></_PS3_encryptionkey>
-  <_PS3_builddirectory></_PS3_builddirectory>
-  <_PS3_audiosourcedirectory></_PS3_audiosourcedirectory>
-  <_PS3_prebuildcommands></_PS3_prebuildcommands>
-  <_PS3_postbuildcommands></_PS3_postbuildcommands>
+  <_PS3_encryptionkey />
+  <_PS3_builddirectory />
+  <_PS3_audiosourcedirectory />
+  <_PS3_prebuildcommands />
+  <_PS3_postbuildcommands />
   <_PS3_buildinteractivemusic>Yes</_PS3_buildinteractivemusic>
-  <_WII_encryptionkey></_WII_encryptionkey>
-  <_WII_builddirectory></_WII_builddirectory>
-  <_WII_audiosourcedirectory></_WII_audiosourcedirectory>
-  <_WII_prebuildcommands></_WII_prebuildcommands>
-  <_WII_postbuildcommands></_WII_postbuildcommands>
+  <_WII_encryptionkey />
+  <_WII_builddirectory />
+  <_WII_audiosourcedirectory />
+  <_WII_prebuildcommands />
+  <_WII_postbuildcommands />
   <_WII_buildinteractivemusic>Yes</_WII_buildinteractivemusic>
-  <_WiiU_encryptionkey></_WiiU_encryptionkey>
-  <_WiiU_builddirectory></_WiiU_builddirectory>
-  <_WiiU_audiosourcedirectory></_WiiU_audiosourcedirectory>
-  <_WiiU_prebuildcommands></_WiiU_prebuildcommands>
-  <_WiiU_postbuildcommands></_WiiU_postbuildcommands>
+  <_WiiU_encryptionkey />
+  <_WiiU_builddirectory />
+  <_WiiU_audiosourcedirectory />
+  <_WiiU_prebuildcommands />
+  <_WiiU_postbuildcommands />
   <_WiiU_buildinteractivemusic>Yes</_WiiU_buildinteractivemusic>
-  <_3DS_encryptionkey></_3DS_encryptionkey>
-  <_3DS_builddirectory></_3DS_builddirectory>
-  <_3DS_audiosourcedirectory></_3DS_audiosourcedirectory>
-  <_3DS_prebuildcommands></_3DS_prebuildcommands>
-  <_3DS_postbuildcommands></_3DS_postbuildcommands>
+  <_3DS_encryptionkey />
+  <_3DS_builddirectory />
+  <_3DS_audiosourcedirectory />
+  <_3DS_prebuildcommands />
+  <_3DS_postbuildcommands />
   <_3DS_buildinteractivemusic>Yes</_3DS_buildinteractivemusic>
-  <_NGP_encryptionkey></_NGP_encryptionkey>
-  <_NGP_builddirectory></_NGP_builddirectory>
-  <_NGP_audiosourcedirectory></_NGP_audiosourcedirectory>
-  <_NGP_prebuildcommands></_NGP_prebuildcommands>
-  <_NGP_postbuildcommands></_NGP_postbuildcommands>
+  <_NGP_encryptionkey />
+  <_NGP_builddirectory />
+  <_NGP_audiosourcedirectory />
+  <_NGP_prebuildcommands />
+  <_NGP_postbuildcommands />
   <_NGP_buildinteractivemusic>Yes</_NGP_buildinteractivemusic>
-  <_ANDROID_encryptionkey></_ANDROID_encryptionkey>
-  <_ANDROID_builddirectory></_ANDROID_builddirectory>
-  <_ANDROID_audiosourcedirectory></_ANDROID_audiosourcedirectory>
-  <_ANDROID_prebuildcommands></_ANDROID_prebuildcommands>
-  <_ANDROID_postbuildcommands></_ANDROID_postbuildcommands>
+  <_ANDROID_encryptionkey />
+  <_ANDROID_builddirectory />
+  <_ANDROID_audiosourcedirectory />
+  <_ANDROID_prebuildcommands />
+  <_ANDROID_postbuildcommands />
   <_ANDROID_buildinteractivemusic>Yes</_ANDROID_buildinteractivemusic>
-  <_IOS_encryptionkey></_IOS_encryptionkey>
-  <_IOS_builddirectory></_IOS_builddirectory>
-  <_IOS_audiosourcedirectory></_IOS_audiosourcedirectory>
-  <_IOS_prebuildcommands></_IOS_prebuildcommands>
-  <_IOS_postbuildcommands></_IOS_postbuildcommands>
+  <_IOS_encryptionkey />
+  <_IOS_builddirectory />
+  <_IOS_audiosourcedirectory />
+  <_IOS_prebuildcommands />
+  <_IOS_postbuildcommands />
   <_IOS_buildinteractivemusic>Yes</_IOS_buildinteractivemusic>
-  <presavecommands></presavecommands>
-  <postsavecommands></postsavecommands>
+  <presavecommands />
+  <postsavecommands />
   <neweventusetemplate>0</neweventusetemplate>
-  <neweventlasttemplatename></neweventlasttemplatename>
+  <neweventlasttemplatename />
   <Composition>
     <AuditionConsoleControlRepository>
       <AuditionConsoleControl Type="Utility" Xpos="18" Ypos="18">
@@ -896,7 +1045,7 @@
     <ParameterRepository />
     <SceneRepository>
       <Scene ID="1">
-        <CueSheet></CueSheet>
+        <CueSheet />
       </Scene>
     </SceneRepository>
     <SegmentRepository />
@@ -916,7 +1065,7 @@
     <eventgroup_nextid>0</eventgroup_nextid>
     <event_nextid>0</event_nextid>
     <open>1</open>
-    <notes></notes>
+    <notes />
     <simpleevent>
       <event>
         <name>talk_LP</name>
@@ -983,9 +1132,9 @@
         <headrelative>World_relative</headrelative>
         <oneshot>Yes</oneshot>
         <istemplate>No</istemplate>
-        <usetemplate></usetemplate>
-        <notes></notes>
-        <category>master</category>
+        <usetemplate />
+        <notes />
+        <category>set_sfx/voice</category>
         <position_randomization_min>0</position_randomization_min>
         <position_randomization>0</position_randomization>
         <speaker_l>1</speaker_l>
@@ -1177,9 +1326,9 @@
         <headrelative>World_relative</headrelative>
         <oneshot>Yes</oneshot>
         <istemplate>No</istemplate>
-        <usetemplate></usetemplate>
-        <notes></notes>
-        <category>master</category>
+        <usetemplate />
+        <notes />
+        <category>set_sfx/voice</category>
         <position_randomization_min>0</position_randomization_min>
         <position_randomization>0</position_randomization>
         <speaker_l>1</speaker_l>
@@ -1367,9 +1516,9 @@
         <headrelative>World_relative</headrelative>
         <oneshot>Yes</oneshot>
         <istemplate>No</istemplate>
-        <usetemplate></usetemplate>
-        <notes></notes>
-        <category>master</category>
+        <usetemplate />
+        <notes />
+        <category>set_sfx/voice</category>
         <position_randomization_min>0</position_randomization_min>
         <position_randomization>0</position_randomization>
         <speaker_l>1</speaker_l>
@@ -1557,9 +1706,9 @@
         <headrelative>World_relative</headrelative>
         <oneshot>Yes</oneshot>
         <istemplate>No</istemplate>
-        <usetemplate></usetemplate>
-        <notes></notes>
-        <category>master</category>
+        <usetemplate />
+        <notes />
+        <category>set_sfx/voice</category>
         <position_randomization_min>0</position_randomization_min>
         <position_randomization>0</position_randomization>
         <speaker_l>1</speaker_l>
@@ -1747,9 +1896,9 @@
         <headrelative>World_relative</headrelative>
         <oneshot>Yes</oneshot>
         <istemplate>No</istemplate>
-        <usetemplate></usetemplate>
-        <notes></notes>
-        <category>master</category>
+        <usetemplate />
+        <notes />
+        <category>set_sfx/voice</category>
         <position_randomization_min>0</position_randomization_min>
         <position_randomization>0</position_randomization>
         <speaker_l>1</speaker_l>
