@@ -1,5 +1,13 @@
 # 版本更新记录
 
+## v2.1.7 (2026-12-14)
+
+- 修复思衡托的角色语音与技能音效不受游戏“音效”音量滑块与暂停静音控制的问题。
+- 修复靠近外部制作站时随身制作站科技串入、导致地图卷轴等配方异常混入的问题。
+---
+- Fixed Kal'tsit Esperanta's character voices and skill sound effects ignoring the in-game SFX volume slider and pause muting.
+- Fixed portable crafting station tech leaking into external crafting stations, preventing unrelated recipes such as map scrolls from appearing there.
+
 ## v2.1.6 (2026-11-29)
 
 - 修复特制治疗枪直击友军时先造成伤害的问题。二技能的拆除效果会避开玩家工程设施。
